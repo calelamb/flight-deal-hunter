@@ -1,0 +1,10 @@
+/flight-hunter
+*.db
+*.db-wal
+*.db-shm
+data/
+sidecar/.venv/
+.env
+build.log
+dist/
+*.out

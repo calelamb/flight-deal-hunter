@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flight Deal Hunter</title>
+<link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">✈</div>
+    <div>
+      <h1>Flight Deal Hunter</h1>
+      <p class="brand-sub">Cheapest flights out of your home airports — day trips &amp; weekends</p>
+    </div>
+  </div>
+  <div id="provider-chips" class="chips" aria-label="Provider status"></div>
+</header>
+
+<section class="summary" id="summary" aria-label="Summary">
+  <div class="stat"><span class="stat-label">Cheapest deal</span><strong id="stat-cheapest">—</strong><span id="stat-cheapest-route" class="stat-note"></span></div>
+  <div class="stat"><span class="stat-label">Cheapest · PVU</span><strong id="stat-pvu">—</strong></div>
+  <div class="stat"><span class="stat-label">Cheapest · SLC</span><strong id="stat-slc">—</strong></div>
+  <div class="stat"><span class="stat-label">Routes tracked</span><strong id="stat-routes">—</strong></div>
+  <div class="stat"><span class="stat-label">Last hunt</span><strong id="stat-last-hunt">—</strong><span id="stat-run-note" class="stat-note"></span></div>
+</section>
+
+<section class="controls" aria-label="Filters">
+  <label>Search <input id="filter-search" type="search" placeholder="City, code, airline…"></label>
+  <label>Origin
+    <select id="filter-origin"><option value="">All origins</option></select>
+  </label>
+  <label>Trip
+    <select id="filter-shape">
+      <option value="">All trips</option>
+      <option value="day">Day trips</option>
+      <option value="weekend">Weekends</option>
+    </select>
+  </label>
+  <label>Sort
+    <select id="filter-sort">
+      <option value="price">Price · low to high</option>
+      <option value="date">Departure date</option>
+      <option value="drop">Biggest drop</option>
+    </select>
+  </label>
+  <label class="check"><input id="filter-standout" type="checkbox"> Standouts only</label>
+</section>
+
+<main>
+  <div id="empty" class="empty" hidden>
+    <h2>No deals yet</h2>
+    <p>Run a hunt to fill this board with live fares:</p>
+    <code>flight-hunter hunt</code>
+    <p class="empty-note">This dashboard only ever shows fares the system actually found — no placeholders.</p>
+  </div>
+  <div id="error" class="empty" hidden>
+    <h2>Could not load deals</h2>
+    <p id="error-text"></p>
+  </div>
+  <div id="grid" class="grid"></div>
+</main>
+
+<footer>
+  <span>Live snapshot prices from Google Flights via fast-flights. Not a booking tool — verify before you buy.</span>
+  <span id="footer-count"></span>
+</footer>
+<script src="/assets/app.js"></script>
+</body>
+</html>

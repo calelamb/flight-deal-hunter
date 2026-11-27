@@ -1,0 +1,12 @@
+{
+  "origins": ["PVU", "SLC"],
+  "destinations": ["LAS", "AZA", "PHX", "DEN", "LAX", "SFO"],
+  "window_days": 14,
+  "max_queries": 80,
+  "standout_threshold_usd": 120,
+  "db_path": "data/flight-hunter.db",
+  "server_addr": ":8420",
+  "provider_timeout_seconds": 60,
+  "concurrency": 4,
+  "log_level": "info"
+}
