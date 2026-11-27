@@ -11,7 +11,9 @@ func TestBuildDayAndWeekendInsideWindow(t *testing.T) {
 	if len(queries) == 0 {
 		t.Fatal("expected queries")
 	}
-	start := time.Date(2026, 11, 27, 0, 0, 0, 0, time.Local)
+	// Departures start tomorrow (Nov 28): same-day departures are
+	// mostly gone and return empty result sets.
+	start := time.Date(2026, 11, 28, 0, 0, 0, 0, time.Local)
 	end := start.AddDate(0, 0, 14)
 	day, weekend := 0, 0
 	for _, q := range queries {
@@ -53,8 +55,8 @@ func TestBuildDayAndWeekendInsideWindow(t *testing.T) {
 	if day != 14 {
 		t.Errorf("expected 14 day trips, got %d", day)
 	}
-	if weekend != 8 {
-		t.Errorf("expected 8 weekend trips, got %d", weekend)
+	if weekend != 6 {
+		t.Errorf("expected 6 weekend trips, got %d", weekend)
 	}
 }
 

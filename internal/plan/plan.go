@@ -45,7 +45,9 @@ func Classify(depart, ret time.Time) TripType {
 }
 
 // Build generates every day-trip and weekend-trip query in the window
-// [today, today+windowDays), for each origin x destination (origin !=
+// (today, today+windowDays] — departures start tomorrow: same-day
+// departures are mostly already gone, return empty result sets, and
+// poison provider health checks. For each origin x destination (origin !=
 // destination). Results are interleaved round-robin across routes so a
 // query cap still samples every route and both shapes broadly.
 func Build(now time.Time, origins, destinations []string, windowDays, maxQueries int) []Query {
@@ -62,7 +64,7 @@ func Build(now time.Time, origins, destinations []string, windowDays, maxQueries
 				continue
 			}
 			route := []Query{}
-			for i := 0; i < windowDays; i++ {
+			for i := 1; i <= windowDays; i++ {
 				depart := today.AddDate(0, 0, i)
 				// Day trip: out and back the same day.
 				route = append(route, Query{
