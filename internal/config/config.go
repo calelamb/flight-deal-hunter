@@ -37,7 +37,7 @@ type Config struct {
 func Defaults() Config {
 	return Config{
 		Origins:                 []string{"PVU", "SLC"},
-		Destinations:            []string{"LAS", "AZA", "PHX", "DEN", "LAX", "SFO", "OAK", "SNA", "SAN", "SEA", "PDX", "BOI", "RNO", "TUS", "ABQ", "AUS", "DFW", "DAL", "ORD", "MDW"},
+		Destinations:            []string{"LAS", "AZA", "PHX", "DEN", "LAX", "SFO", "OAK", "SJC", "SNA", "SAN", "PSP", "SMF", "BUR", "LGB", "SEA", "PDX", "EUG", "GEG", "BLI", "BOI", "BOS", "JFK", "LGA", "EWR", "DCA", "IAD", "BWI", "PHL", "RDU", "CLT", "ATL", "BNA", "MCO", "TPA", "MIA", "FLL"},
 		WindowDays:              14,
 		MaxQueries:              80,
 		StandoutThresholdUSD:    120,
